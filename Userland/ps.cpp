@@ -5,7 +5,7 @@ int main(int c, char** v)
 {
     int fd = open("/proc/summary");
     if (fd == -1) {
-        printf("failed to open /proc/summary :(\n");
+        perror("failed to open /proc/summary");
         return 1;
     }
     for (;;) {
@@ -14,7 +14,7 @@ int main(int c, char** v)
         if (nread == 0)
             break;
         if (nread < 0) {
-            printf("failed to read :(\n");
+            perror("failed to read");
             return 2;
         }
         for (ssize_t i = 0; i < nread; ++i) {
