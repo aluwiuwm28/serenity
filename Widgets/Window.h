@@ -28,7 +28,6 @@ public:
     void set_rect_without_repaint(const Rect& rect) { m_rect = rect; }
 
     Point position() const { return m_rect.location(); }
-    void set_position(const Point& position) { set_rect({ position.x(), position.y(), width(), height() }); }
     void set_position_without_repaint(const Point& position) { set_rect_without_repaint({ position.x(), position.y(), width(), height() }); }
 
     virtual void event(Event&) override;
