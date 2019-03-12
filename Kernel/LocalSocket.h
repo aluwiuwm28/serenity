@@ -19,6 +19,7 @@ public:
     virtual ssize_t read(SocketRole, byte*, ssize_t) override;
     virtual ssize_t write(SocketRole, const byte*, ssize_t) override;
     virtual bool can_write(SocketRole) const override;
+    virtual ssize_t sendto(const void*, size_t, int, const sockaddr*, socklen_t) override;
 
 private:
     explicit LocalSocket(int type);
