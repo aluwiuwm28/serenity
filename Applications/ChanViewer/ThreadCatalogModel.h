@@ -25,8 +25,11 @@ public:
     virtual GVariant data(const GModelIndex&, Role = Role::Display) const override;
     virtual void update() override;
 
+    void set_board(const String&);
+
 private:
     ThreadCatalogModel();
 
+    String m_board { "g" };
     JsonArray m_catalog;
 };
