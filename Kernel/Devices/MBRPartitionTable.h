@@ -33,6 +33,8 @@
 
 #define MBR_SIGNATURE 0xaa55
 #define MBR_PROTECTIVE 0xEE
+#define EBR_CHS_CONTAINER 0x05
+#define EBR_LBA_CONTAINER 0x0F
 
 struct [[gnu::packed]] MBRPartitionEntry
 {
@@ -60,11 +62,12 @@ class MBRPartitionTable {
     AK_MAKE_ETERNAL
 
 public:
-    MBRPartitionTable(NonnullRefPtr<DiskDevice>);
+    explicit MBRPartitionTable(NonnullRefPtr<DiskDevice>);
     ~MBRPartitionTable();
 
     bool initialize();
     bool is_protective_mbr() const;
+    bool contains_ebr() const;
     RefPtr<DiskPartition> partition(unsigned index);
 
 private:
