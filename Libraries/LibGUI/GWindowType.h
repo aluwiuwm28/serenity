@@ -28,7 +28,7 @@
 
 namespace GUI {
 
-// Keep this in sync with WSWindowType.
+// Keep this in sync with WindowType.
 enum class WindowType {
     Invalid = 0,
     Normal,
