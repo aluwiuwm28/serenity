@@ -26,7 +26,7 @@
 
 #pragma once
 
-#include <AK/String.h>
+#include <AK/Forward.h>
 #include <time.h>
 
 namespace Core {
@@ -58,9 +58,6 @@ private:
     unsigned m_second { 0 };
 };
 
-inline const LogStream& operator<<(const LogStream& stream, const DateTime& value)
-{
-    return stream << value.to_string();
-}
+const LogStream& operator<<(const LogStream&, const DateTime&);
 
 }
