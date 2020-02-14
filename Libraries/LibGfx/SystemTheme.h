@@ -26,7 +26,7 @@
 
 #pragma once
 
-#include <AK/SharedBuffer.h>
+#include <AK/Forward.h>
 #include <AK/Types.h>
 #include <LibGfx/Color.h>
 
