@@ -24,6 +24,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+#include <AK/BufferStream.h>
 #include <AK/String.h>
 #include <LibGfx/Size.h>
 
@@ -37,6 +38,22 @@ String Size::to_string() const
 const LogStream& operator<<(const LogStream& stream, const Size& value)
 {
     return stream << value.to_string();
+}
+
+}
+
+namespace IPC {
+
+bool decode(BufferStream& stream, Gfx::Size& size)
+{
+    int width;
+    int height;
+    stream >> width;
+    stream >> height;
+    if (stream.handle_read_failure())
+        return false;
+    size = { width, height };
+    return true;
 }
 
 }
