@@ -26,12 +26,10 @@
 
 #pragma once
 
-#include "FileSystem.h"
-#include <AK/ByteBuffer.h>
+#include <Kernel/FileSystem/FileSystem.h>
+#include <Kernel/Forward.h>
 
 namespace Kernel {
-
-class DiskCache;
 
 class DiskBackedFS : public FS {
 public:
