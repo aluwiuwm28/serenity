@@ -29,6 +29,8 @@
 #include <AK/NonnullRefPtrVector.h>
 #include <LibHTML/CSS/StyleRule.h>
 
+namespace Web {
+
 class StyleSheet : public RefCounted<StyleSheet> {
 public:
     static NonnullRefPtr<StyleSheet> create(NonnullRefPtrVector<StyleRule>&& rules)
@@ -45,3 +47,5 @@ private:
 
     NonnullRefPtrVector<StyleRule> m_rules;
 };
+
+}
