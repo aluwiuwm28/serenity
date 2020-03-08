@@ -32,8 +32,9 @@
 namespace JS {
 
 Interpreter::Interpreter()
+    : m_heap(*this)
 {
-    m_global_object = new Object;
+    m_global_object = heap().allocate<Object>();
 }
 
 Interpreter::~Interpreter()
