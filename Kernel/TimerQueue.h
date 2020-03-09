@@ -30,7 +30,7 @@
 #include <AK/NonnullOwnPtr.h>
 #include <AK/OwnPtr.h>
 #include <AK/SinglyLinkedList.h>
-#include <Kernel/Devices/PIT.h>
+#include <Kernel/Time/TimeManagement.h>
 
 namespace Kernel {
 
@@ -53,9 +53,9 @@ struct Timer {
 };
 
 enum TimeUnit {
-    MS = TICKS_PER_SECOND / 1000,
-    S = TICKS_PER_SECOND,
-    M = TICKS_PER_SECOND * 60
+    MS = OPTIMAL_TICKS_PER_SECOND_RATE / 1000,
+    S = OPTIMAL_TICKS_PER_SECOND_RATE,
+    M = OPTIMAL_TICKS_PER_SECOND_RATE * 60
 };
 
 class TimerQueue {
