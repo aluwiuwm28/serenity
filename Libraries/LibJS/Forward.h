@@ -30,6 +30,7 @@ namespace JS {
 
 class ASTNode;
 class Cell;
+class Expression;
 class Heap;
 class HeapBlock;
 class Interpreter;
