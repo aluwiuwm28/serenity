@@ -34,6 +34,7 @@ class Heap;
 class HeapBlock;
 class Interpreter;
 class Object;
+class PrimitiveString;
 class ScopeNode;
 class Value;
 
