@@ -42,6 +42,7 @@ public:
     void put(String property_name, Value);
 
     virtual bool is_function() const { return false; }
+    virtual bool is_native_function() const { return false; }
 
     virtual const char* class_name() const override { return "Object"; }
     virtual void visit_children(Cell::Visitor&) override;
