@@ -37,8 +37,12 @@ public:
 
     virtual void visit_children(Visitor&) override;
 
+    const PrimitiveString* primitive_string() const { return m_string; }
+
 private:
     virtual const char* class_name() const override { return "StringObject"; }
+    virtual bool is_string_object() const override { return true; }
+
     PrimitiveString* m_string { nullptr };
 };
 
