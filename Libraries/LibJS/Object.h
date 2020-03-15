@@ -54,6 +54,8 @@ public:
     const Object* prototype() const { return m_prototype; }
     void set_prototype(Object* prototype) { m_prototype = prototype; }
 
+    bool has_own_property(const String& property_name) const;
+
 private:
     HashMap<String, Value> m_properties;
     Object* m_prototype { nullptr };
