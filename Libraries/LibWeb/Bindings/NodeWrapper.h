@@ -26,23 +26,21 @@
 
 #pragma once
 
-#include <LibWeb/Bindings/Wrapper.h>
+#include <LibWeb/Bindings/EventTargetWrapper.h>
 
 namespace Web {
 namespace Bindings {
 
-class NodeWrapper : public Wrapper {
+class NodeWrapper : public EventTargetWrapper {
 public:
     explicit NodeWrapper(Node&);
     virtual ~NodeWrapper() override;
 
-    Node& node() { return *m_node; }
-    const Node& node() const { return *m_node; }
+    Node& node();
+    const Node& node() const;
 
 private:
-    virtual const char* class_name() const override { return "Node"; }
-
-    NonnullRefPtr<Node> m_node;
+    virtual const char* class_name() const override { return "NodeWrapper"; }
 };
 
 }
