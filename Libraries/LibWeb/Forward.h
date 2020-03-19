@@ -28,19 +28,24 @@
 
 namespace Web {
 
+class CanvasRenderingContext2D;
 class Document;
 class Element;
 class EventListener;
 class EventTarget;
 class Frame;
+class HTMLElement;
+class HTMLCanvasElement;
 class HtmlView;
 class Node;
 
 namespace Bindings {
 
+class CanvasRenderingContext2DWrapper;
 class DocumentWrapper;
 class EventListenerWrapper;
 class EventTargetWrapper;
+class HTMLCanvasElementWrapper;
 class NodeWrapper;
 class Wrappable;
 class Wrapper;
