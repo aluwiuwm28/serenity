@@ -39,7 +39,7 @@ public:
     const Vector<Value>& elements() const { return m_elements; }
     Vector<Value>& elements() { return m_elements; }
 
-    void append(Value);
+    void push(Value);
 
 private:
     virtual const char* class_name() const override { return "Array"; }
