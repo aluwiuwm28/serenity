@@ -31,21 +31,25 @@ namespace Web {
 class CanvasRenderingContext2D;
 class Document;
 class Element;
+class Event;
 class EventListener;
 class EventTarget;
 class Frame;
 class HTMLElement;
 class HTMLCanvasElement;
 class HtmlView;
+class MouseEvent;
 class Node;
 
 namespace Bindings {
 
 class CanvasRenderingContext2DWrapper;
 class DocumentWrapper;
+class EventWrapper;
 class EventListenerWrapper;
 class EventTargetWrapper;
 class HTMLCanvasElementWrapper;
+class MouseEventWrapper;
 class NodeWrapper;
 class Wrappable;
 class Wrapper;
