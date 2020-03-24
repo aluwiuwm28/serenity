@@ -31,6 +31,7 @@ namespace JS {
 class ASTNode;
 class Argument;
 class Cell;
+class Error;
 class Expression;
 class Function;
 class HandleImpl;
