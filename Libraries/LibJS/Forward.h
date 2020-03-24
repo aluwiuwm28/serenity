@@ -32,6 +32,7 @@ class ASTNode;
 class Argument;
 class Cell;
 class Error;
+class Exception;
 class Expression;
 class Function;
 class HandleImpl;
