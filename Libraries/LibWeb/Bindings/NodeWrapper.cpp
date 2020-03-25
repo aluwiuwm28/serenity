@@ -43,6 +43,8 @@ NodeWrapper* wrap(JS::Heap& heap, Node& node)
         return static_cast<NodeWrapper*>(wrap_impl(heap, to<Document>(node)));
     if (is<HTMLCanvasElement>(node))
         return static_cast<NodeWrapper*>(wrap_impl(heap, to<HTMLCanvasElement>(node)));
+    if (is<Element>(node))
+        return static_cast<NodeWrapper*>(wrap_impl(heap, to<Element>(node)));
     return static_cast<NodeWrapper*>(wrap_impl(heap, node));
 }
 
