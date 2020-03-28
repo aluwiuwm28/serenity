@@ -31,12 +31,15 @@
 
 namespace JS {
 
-class NativeFunction final : public Function {
+class NativeFunction : public Function {
 public:
     explicit NativeFunction(AK::Function<Value(Object*, const Vector<Value>&)>);
     virtual ~NativeFunction() override;
 
     virtual Value call(Interpreter&, const Vector<Value>&) override;
+
+protected:
+    NativeFunction() {}
 
 private:
     virtual bool is_native_function() const override { return true; }
