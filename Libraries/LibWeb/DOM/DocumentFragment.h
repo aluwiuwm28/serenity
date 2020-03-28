@@ -27,11 +27,14 @@
 #pragma once
 
 #include <AK/FlyString.h>
+#include <LibWeb/DOM/NonElementParentNode.h>
 #include <LibWeb/DOM/ParentNode.h>
 
 namespace Web {
 
-class DocumentFragment : public ParentNode {
+class DocumentFragment
+    : public ParentNode
+    , public NonElementParentNode<DocumentFragment> {
 public:
     DocumentFragment(Document& document)
         : ParentNode(document, NodeType::DOCUMENT_FRAGMENT_NODE)
