@@ -45,6 +45,7 @@ class LayoutDocument;
 class LayoutNode;
 class MouseEvent;
 class Node;
+class Origin;
 class Selector;
 class StyleResolver;
 class StyleRule;
