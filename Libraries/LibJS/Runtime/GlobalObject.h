@@ -43,9 +43,11 @@ public:
     NumberConstructor* number_constructor() { return m_number_constructor; };
     ObjectConstructor* object_constructor() { return m_object_constructor; }
 
+protected:
+    virtual void visit_children(Visitor&) override;
+
 private:
     virtual const char* class_name() const override { return "GlobalObject"; }
-    virtual void visit_children(Visitor&) override;
 
     static Value gc(Interpreter&);
     static Value is_nan(Interpreter&);

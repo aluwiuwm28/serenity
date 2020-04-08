@@ -51,6 +51,7 @@ class StyleResolver;
 class StyleRule;
 class StyleSheet;
 class Window;
+class XMLHttpRequest;
 
 namespace Bindings {
 
@@ -66,8 +67,10 @@ class NodeWrapper;
 class WindowObject;
 class Wrappable;
 class Wrapper;
+class XMLHttpRequestConstructor;
+class XMLHttpRequestPrototype;
+class XMLHttpRequestWrapper;
 
 }
-
 
 }
