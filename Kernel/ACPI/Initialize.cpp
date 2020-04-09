@@ -53,7 +53,7 @@ void initialize()
     if (feature_level == FeatureLevel::Disabled)
         return;
 
-    auto rsdp = StaticParsing::search_rsdp();
+    auto rsdp = StaticParsing::find_rsdp();
     if (rsdp.is_null())
         return;
 
