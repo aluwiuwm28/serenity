@@ -42,6 +42,8 @@ public:
 
     virtual void visit_children(Visitor&) override;
 
+    BoundFunction* bind(Value bound_this_value, Vector<Value> arguments);
+
     Optional<Value> bound_this() const
     {
         return m_bound_this;
