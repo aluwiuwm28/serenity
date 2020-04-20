@@ -28,6 +28,7 @@
 #include <LibCore/LocalServer.h>
 #include <LibIPC/ClientConnection.h>
 #include <ProtocolServer/HttpProtocol.h>
+#include <ProtocolServer/HttpsProtocol.h>
 #include <ProtocolServer/PSClientConnection.h>
 
 int main(int, char**)
@@ -43,6 +44,7 @@ int main(int, char**)
         return 1;
     }
     (void)*new HttpProtocol;
+    (void)*new HttpsProtocol;
     auto server = Core::LocalServer::construct();
     bool ok = server->take_over_from_system_server();
     ASSERT(ok);
