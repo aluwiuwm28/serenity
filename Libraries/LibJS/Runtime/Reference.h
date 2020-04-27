@@ -71,6 +71,8 @@ public:
         return m_local_variable;
     }
 
+    void assign(Interpreter&, Value);
+
 private:
     Value m_base { js_undefined() };
     PropertyName m_name;
