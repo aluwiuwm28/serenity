@@ -36,7 +36,8 @@ namespace GUI {
 enum class SyntaxLanguage {
     PlainText,
     Cpp,
-    Javascript
+    Javascript,
+    INI
 };
 
 struct TextStyle {
