@@ -26,7 +26,7 @@
 
 #pragma once
 
-#include "BreakpointCallback.h"
+#include "Debugger/BreakpointCallback.h"
 #include <AK/Function.h>
 #include <AK/Vector.h>
 #include <LibGUI/Widget.h>
