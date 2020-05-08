@@ -27,6 +27,7 @@
 #pragma once
 
 #include "Debugger.h"
+#include "LibGUI/ListView.h"
 #include <AK/NonnullOwnPtr.h>
 #include <LibGUI/Model.h>
 #include <LibGUI/Widget.h>
@@ -43,6 +44,6 @@ public:
 private:
     explicit DebugInfoWidget();
 
-    RefPtr<GUI::TreeView> m_info_view;
-    RefPtr<GUI::TableView> m_backtrace_view;
+    RefPtr<GUI::TreeView> m_variables_view;
+    RefPtr<GUI::ListView> m_backtrace_view;
 };
