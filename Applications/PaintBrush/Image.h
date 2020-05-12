@@ -28,6 +28,7 @@
 
 #include <AK/NonnullRefPtrVector.h>
 #include <AK/RefCounted.h>
+#include <AK/RefPtr.h>
 #include <AK/Vector.h>
 #include <LibGUI/Forward.h>
 #include <LibGfx/Forward.h>
@@ -52,11 +53,14 @@ public:
 
     void paint_into(GUI::Painter&, const Gfx::Rect& dest_rect, const Gfx::Rect& src_rect);
 
+    GUI::Model& layer_model();
+
 private:
     explicit Image(const Gfx::Size&);
 
     Gfx::Size m_size;
     NonnullRefPtrVector<Layer> m_layers;
+    RefPtr<GUI::Model> m_layer_model;
 };
 
 }
