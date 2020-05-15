@@ -26,9 +26,11 @@
 
 #pragma once
 
+#include "Job.h"
+#include <AK/CircularQueue.h>
+#include <AK/HashMap.h>
 #include <AK/String.h>
 #include <AK/Vector.h>
-#include <AK/CircularQueue.h>
 #include <termios.h>
 
 struct GlobalState {
@@ -45,6 +47,7 @@ struct GlobalState {
     int last_return_code { 0 };
     Vector<String> directory_stack;
     CircularQueue<String, 8> cd_history; // FIXME: have a configurable cd history length
+    HashMap<u64, Job> jobs;
 };
 
 extern GlobalState g;
