@@ -26,12 +26,14 @@
 
 #include <AK/Badge.h>
 #include <ProtocolServer/Download.h>
-#include <ProtocolServer/PSClientConnection.h>
+#include <ProtocolServer/ClientConnection.h>
+
+namespace ProtocolServer {
 
 // FIXME: What about rollover?
 static i32 s_next_id = 1;
 
-Download::Download(PSClientConnection& client)
+Download::Download(ClientConnection& client)
     : m_client(client)
     , m_id(s_next_id++)
 {
@@ -67,4 +69,6 @@ void Download::did_progress(Optional<u32> total_size, u32 downloaded_size)
     m_total_size = total_size;
     m_downloaded_size = downloaded_size;
     m_client.did_progress_download({}, *this);
+}
+
 }
