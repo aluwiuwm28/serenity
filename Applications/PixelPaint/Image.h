@@ -26,6 +26,7 @@
 
 #pragma once
 
+#include <AK/HashTable.h>
 #include <AK/NonnullRefPtrVector.h>
 #include <AK/RefCounted.h>
 #include <AK/RefPtr.h>
@@ -38,6 +39,13 @@
 namespace PixelPaint {
 
 class Layer;
+
+class ImageClient {
+public:
+    virtual void image_did_add_layer(size_t) { }
+    virtual void image_did_remove_layer(size_t) { }
+    virtual void image_did_update_layer(size_t) { }
+};
 
 class Image : public RefCounted<Image> {
 public:
@@ -61,6 +69,9 @@ public:
     void move_layer_down(Layer&);
     void remove_layer(Layer&);
 
+    void add_client(ImageClient&);
+    void remove_client(ImageClient&);
+
 private:
     explicit Image(const Gfx::Size&);
 
@@ -69,6 +80,8 @@ private:
     Gfx::Size m_size;
     NonnullRefPtrVector<Layer> m_layers;
     RefPtr<GUI::Model> m_layer_model;
+
+    HashTable<ImageClient*> m_clients;
 };
 
 }
