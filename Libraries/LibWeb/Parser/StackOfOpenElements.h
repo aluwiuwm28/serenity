@@ -48,12 +48,15 @@ public:
     bool has_in_button_scope(const FlyString& tag_name) const;
     bool has_in_table_scope(const FlyString& tag_name) const;
 
+    bool has_in_scope(const Element&) const;
+
     bool contains(const Element&) const;
 
     const NonnullRefPtrVector<Element>& elements() const { return m_elements; }
 
 private:
     bool has_in_scope_impl(const FlyString& tag_name, const Vector<FlyString>&) const;
+    bool has_in_scope_impl(const Element& target_node, const Vector<FlyString>&) const;
 
     NonnullRefPtrVector<Element> m_elements;
 };
