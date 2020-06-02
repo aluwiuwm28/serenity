@@ -76,7 +76,7 @@ void HTMLLinkElement::load_stylesheet(const URL& url)
 {
     LoadRequest request;
     request.set_url(url);
-    set_resource(ResourceLoader::the().load_resource(request));
+    set_resource(ResourceLoader::the().load_resource(Resource::Type::Generic, request));
 }
 
 }
