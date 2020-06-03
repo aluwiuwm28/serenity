@@ -53,6 +53,7 @@ private:
     bool match(char, char) const;
     bool match(char, char, char) const;
     bool match(char, char, char, char) const;
+    bool slash_means_division() const;
 
     StringView m_source;
     size_t m_position { 0 };
@@ -60,6 +61,8 @@ private:
     int m_current_char { 0 };
     size_t m_line_number { 1 };
     size_t m_line_column { 0 };
+
+    bool m_regex_is_in_character_class { false };
 
     struct TemplateState {
         bool in_expr;
