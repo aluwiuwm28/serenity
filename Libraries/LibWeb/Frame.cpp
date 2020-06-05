@@ -32,6 +32,10 @@
 
 namespace Web {
 
+Frame::Frame()
+{
+}
+
 Frame::Frame(PageView& page_view)
     : m_page_view(page_view.make_weak_ptr())
 {

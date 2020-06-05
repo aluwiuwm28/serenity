@@ -41,6 +41,7 @@ class PageView;
 
 class Frame : public TreeNode<Frame> {
 public:
+    static NonnullRefPtr<Frame> create_subframe() { return adopt(*new Frame); }
     static NonnullRefPtr<Frame> create(PageView& page_view) { return adopt(*new Frame(page_view)); }
     ~Frame();
 
@@ -64,6 +65,7 @@ public:
     void did_scroll(Badge<PageView>);
 
 private:
+    Frame();
     explicit Frame(PageView&);
 
     WeakPtr<PageView> m_page_view;
