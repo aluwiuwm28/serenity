@@ -45,7 +45,7 @@ public:
 template<>
 inline bool is<HTMLInputElement>(const Node& node)
 {
-    return is<Element>(node) && to<Element>(node).tag_name().equals_ignoring_case("input");
+    return is<Element>(node) && to<Element>(node).tag_name() == HTML::TagNames::input;
 }
 
 }
