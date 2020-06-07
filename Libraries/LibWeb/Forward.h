@@ -32,6 +32,7 @@ class CanvasRenderingContext2D;
 class Document;
 class Element;
 class Event;
+class EventHandler;
 class EventListener;
 class EventTarget;
 class Frame;
