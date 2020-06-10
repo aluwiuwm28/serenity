@@ -46,21 +46,21 @@ ProxyConstructor::~ProxyConstructor()
 
 Value ProxyConstructor::call(Interpreter& interpreter)
 {
-    return interpreter.throw_exception<TypeError>("Proxy must be called with the \"new\" operator");
+    return interpreter.throw_exception<TypeError>(ErrorType::ProxyCallWithNew);
 }
 
 Value ProxyConstructor::construct(Interpreter& interpreter)
 {
     if (interpreter.argument_count() < 2)
-        return interpreter.throw_exception<TypeError>("Proxy requires at least two arguments");
+        return interpreter.throw_exception<TypeError>(ErrorType::ProxyTwoArguments);
 
     auto target = interpreter.argument(0);
     auto handler = interpreter.argument(1);
 
     if (!target.is_object())
-        return interpreter.throw_exception<TypeError>(String::format("Expected target argument of Proxy constructor to be object, got %s", target.to_string_without_side_effects().characters()));
+        return interpreter.throw_exception<TypeError>(ErrorType::ProxyConstructorBadType, "target", target.to_string_without_side_effects().characters());
     if (!handler.is_object())
-        return interpreter.throw_exception<TypeError>(String::format("Expected handler argument of Proxy constructor to be object, got %s", handler.to_string_without_side_effects().characters()));
+        return interpreter.throw_exception<TypeError>(ErrorType::ProxyConstructorBadType, "handler", handler.to_string_without_side_effects().characters());
 
     return ProxyObject::create(global_object(), target.as_object(), handler.as_object());
 }
