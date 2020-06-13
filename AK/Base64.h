@@ -32,6 +32,9 @@ namespace AK {
 
 ByteBuffer decode_base64(const StringView&);
 
+ByteBuffer encode_base64(const StringView&);
+
 }
 
 using AK::decode_base64;
+using AK::encode_base64;
