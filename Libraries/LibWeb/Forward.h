@@ -64,6 +64,7 @@ class RenderingContext;
 class Resource;
 class ResourceLoader;
 class Selector;
+class StackingContext;
 class StyleResolver;
 class StyleRule;
 class StyleSheet;

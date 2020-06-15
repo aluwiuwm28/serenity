@@ -40,6 +40,8 @@ public:
     virtual const char* class_name() const override { return "LayoutDocument"; }
     virtual void layout(LayoutMode = LayoutMode::Default) override;
 
+    virtual void render(RenderingContext&) override;
+
     const LayoutRange& selection() const { return m_selection; }
     LayoutRange& selection() { return m_selection; }
 
@@ -47,8 +49,17 @@ public:
 
     virtual bool is_root() const override { return true; }
 
+    void build_stacking_context_tree();
+
 private:
     LayoutRange m_selection;
 };
+
+template<>
+inline bool is<LayoutDocument>(const LayoutNode& node)
+{
+    return node.is_root();
+}
+
 
 }
