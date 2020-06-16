@@ -27,6 +27,7 @@
 #include <LibGfx/ImageDecoder.h>
 #include <LibGfx/BMPLoader.h>
 #include <LibGfx/GIFLoader.h>
+#include <LibGfx/ICOLoader.h>
 #include <LibGfx/PBMLoader.h>
 #include <LibGfx/PNGLoader.h>
 
@@ -47,6 +48,10 @@ ImageDecoder::ImageDecoder(const u8* data, size_t size)
         return;
 
     m_plugin = make<PBMImageDecoderPlugin>(data, size);
+    if (m_plugin->sniff())
+        return;
+
+    m_plugin = make<ICOImageDecoderPlugin>(data, size);
     if (m_plugin->sniff())
         return;
 
