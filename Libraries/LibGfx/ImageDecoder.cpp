@@ -30,6 +30,7 @@
 #include <LibGfx/ImageDecoder.h>
 #include <LibGfx/JPGLoader.h>
 #include <LibGfx/PBMLoader.h>
+#include <LibGfx/PGMLoader.h>
 #include <LibGfx/PNGLoader.h>
 #include <LibGfx/PPMLoader.h>
 
@@ -50,6 +51,10 @@ ImageDecoder::ImageDecoder(const u8* data, size_t size)
         return;
 
     m_plugin = make<PBMImageDecoderPlugin>(data, size);
+    if (m_plugin->sniff())
+        return;
+
+    m_plugin = make<PGMImageDecoderPlugin>(data, size);
     if (m_plugin->sniff())
         return;
 
