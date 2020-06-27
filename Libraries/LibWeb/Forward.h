@@ -69,6 +69,7 @@ class StyleResolver;
 class StyleRule;
 class StyleSheet;
 class Text;
+class Timer;
 class Window;
 class XMLHttpRequest;
 
