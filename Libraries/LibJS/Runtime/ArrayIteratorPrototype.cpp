@@ -41,8 +41,8 @@ ArrayIteratorPrototype::ArrayIteratorPrototype(GlobalObject& global_object)
 void ArrayIteratorPrototype::initialize(Interpreter& interpreter, GlobalObject& global_object)
 {
     Object::initialize(interpreter, global_object);
-    define_native_function("next", next, 0, Attribute::Writable | Attribute::Configurable);
 
+    define_native_function("next", next, 0, Attribute::Configurable | Attribute::Writable);
     define_property(interpreter.well_known_symbol_to_string_tag(), js_string(interpreter, "Array Iterator"), Attribute::Configurable);
 }
 
