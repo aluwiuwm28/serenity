@@ -37,6 +37,8 @@ namespace UserspaceEmulator {
 
 class Emulator {
 public:
+    static Emulator& the();
+
     Emulator(const Vector<String>& arguments, NonnullRefPtr<ELF::Loader>);
 
     bool load_elf();
