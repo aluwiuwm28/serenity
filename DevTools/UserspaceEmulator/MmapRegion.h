@@ -51,6 +51,8 @@ public:
     bool is_writable() const { return m_prot & PROT_WRITE; }
     bool is_executable() const { return m_prot & PROT_EXEC; }
 
+    bool is_malloc_block() const;
+
 private:
     MmapRegion(u32 base, u32 size, int prot);
 
