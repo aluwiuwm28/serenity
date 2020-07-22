@@ -40,6 +40,16 @@ struct SvgPaintingContext {
 class SvgGraphicElement {
 public:
     virtual void paint(const SvgPaintingContext&, Gfx::Painter& painter) = 0;
+    void parse_attribute(const FlyString& name, const String& value);
+
+protected:
+    Gfx::Color fill_color(const SvgPaintingContext&) const;
+    Gfx::Color stroke_color(const SvgPaintingContext&) const;
+    float stroke_width(const SvgPaintingContext&) const;
+
+    Optional<Gfx::Color> m_fill_color;
+    Optional<Gfx::Color> m_stroke_color;
+    Optional<float> m_stroke_width;
 };
 
 }
