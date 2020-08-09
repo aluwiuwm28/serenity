@@ -29,6 +29,7 @@
 #include <AK/Forward.h>
 #include <AK/NonnullOwnPtrVector.h>
 #include <LibGfx/Forward.h>
+#include <LibGfx/WindowTheme.h>
 
 namespace WindowServer {
 
@@ -60,15 +61,7 @@ private:
     void paint_notification_frame(Gfx::Painter&);
     void paint_normal_frame(Gfx::Painter&);
 
-    struct FrameColors {
-        Color title_color;
-        Color border_color;
-        Color border_color2;
-        Color title_stripes_color;
-        Color title_shadow_color;
-    };
-
-    FrameColors compute_frame_colors() const;
+    Gfx::WindowTheme::WindowState window_state_for_theme() const;
 
     Window& m_window;
     NonnullOwnPtrVector<Button> m_buttons;
