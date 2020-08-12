@@ -45,6 +45,7 @@ class Frame;
 class GroupBox;
 class HorizontalBoxLayout;
 class HorizontalSlider;
+class Icon;
 class IconView;
 class JsonArrayModel;
 class KeyEvent;
