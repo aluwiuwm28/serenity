@@ -48,7 +48,7 @@ private:
     ConsoleWidget();
 
     virtual bool accepts_focus() const override { return true; }
-    virtual void focusin_event(Core::Event&) override;
+    virtual void focusin_event(GUI::FocusEvent&) override;
 
     RefPtr<GUI::TextBox> m_input;
     RefPtr<Web::PageView> m_output_view;
