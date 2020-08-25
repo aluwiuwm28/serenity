@@ -31,6 +31,7 @@
 #include <LibGUI/Action.h>
 #include <LibGUI/ListView.h>
 #include <LibGUI/Model.h>
+#include <LibGUI/TableView.h>
 #include <LibGUI/ToolBar.h>
 #include <LibGUI/ToolBarContainer.h>
 #include <LibGUI/Widget.h>
@@ -51,7 +52,11 @@ private:
     explicit DebugInfoWidget();
     void init_toolbar();
 
+    NonnullRefPtr<GUI::Widget> build_variables_tab();
+    NonnullRefPtr<GUI::Widget> build_registers_tab();
+
     RefPtr<GUI::TreeView> m_variables_view;
+    RefPtr<GUI::TableView> m_registers_view;
     RefPtr<GUI::ListView> m_backtrace_view;
     RefPtr<GUI::Menu> m_variable_context_menu;
     RefPtr<GUI::ToolBar> m_toolbar;
