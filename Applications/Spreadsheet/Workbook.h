@@ -32,12 +32,11 @@
 
 namespace Spreadsheet {
 
+class WorkbookObject;
+
 class Workbook {
 public:
-    Workbook(NonnullRefPtrVector<Sheet>&& sheets)
-        : m_sheets(move(sheets))
-    {
-    }
+    Workbook(NonnullRefPtrVector<Sheet>&& sheets);
 
     Result<bool, String> save(const StringView& filename);
     Result<bool, String> load(const StringView& filename);
@@ -52,13 +51,23 @@ public:
 
     Sheet& add_sheet(const StringView& name)
     {
-        auto sheet = Sheet::construct(name);
+        auto sheet = Sheet::construct(name, *this);
         m_sheets.append(sheet);
         return *sheet;
     }
 
+    JS::Interpreter& interpreter() { return *m_interpreter; }
+    const JS::Interpreter& interpreter() const { return *m_interpreter; }
+
+    JS::GlobalObject& global_object() { return m_interpreter->global_object(); }
+    const JS::GlobalObject& global_object() const { return m_interpreter->global_object(); }
+
+    WorkbookObject* workbook_object() { return m_workbook_object; }
+
 private:
     NonnullRefPtrVector<Sheet> m_sheets;
+    NonnullOwnPtr<JS::Interpreter> m_interpreter;
+    WorkbookObject* m_workbook_object { nullptr };
 
     String m_current_filename;
 };
