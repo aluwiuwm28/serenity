@@ -26,13 +26,12 @@
 
 #pragma once
 
+#include "Forward.h"
 #include "Spreadsheet.h"
 #include <AK/NonnullOwnPtrVector.h>
 #include <AK/Result.h>
 
 namespace Spreadsheet {
-
-class WorkbookObject;
 
 class Workbook {
 public:
