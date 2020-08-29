@@ -59,6 +59,7 @@ struct Cell : public Weakable<Cell> {
     void set_data(JS::Value new_data);
 
     void set_type(const StringView& name);
+    void set_type(const CellType*);
     void set_type_metadata(CellTypeMetadata&&);
 
     String typed_display() const;
