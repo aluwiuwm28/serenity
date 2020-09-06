@@ -29,6 +29,7 @@
 #include <AK/FlyString.h>
 #include <AK/Noncopyable.h>
 #include <AK/Vector.h>
+#include <LibJS/Forward.h>
 #include <LibWeb/Forward.h>
 
 namespace Web::DOM {
@@ -47,6 +48,7 @@ public:
     void remove_event_listener(const FlyString& event_name, NonnullRefPtr<EventListener>);
 
     virtual void dispatch_event(NonnullRefPtr<Event>) = 0;
+    virtual Bindings::EventTargetWrapper* create_wrapper(JS::GlobalObject&) = 0;
 
     struct EventListenerRegistration {
         FlyString event_name;
