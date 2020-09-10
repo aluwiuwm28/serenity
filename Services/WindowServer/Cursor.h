@@ -27,31 +27,15 @@
 #pragma once
 
 #include <LibGfx/Bitmap.h>
+#include <LibGfx/StandardCursor.h>
 
 namespace WindowServer {
-
-enum class StandardCursor {
-    None = 0,
-    Arrow,
-    IBeam,
-    ResizeHorizontal,
-    ResizeVertical,
-    ResizeDiagonalTLBR,
-    ResizeDiagonalBLTR,
-    ResizeColumn,
-    ResizeRow,
-    Hand,
-    Help,
-    Drag,
-    Move,
-    Wait,
-};
 
 class Cursor : public RefCounted<Cursor> {
 public:
     static NonnullRefPtr<Cursor> create(NonnullRefPtr<Gfx::Bitmap>&&, const Gfx::IntPoint& hotspot);
     static NonnullRefPtr<Cursor> create(NonnullRefPtr<Gfx::Bitmap>&&);
-    static RefPtr<Cursor> create(StandardCursor);
+    static RefPtr<Cursor> create(Gfx::StandardCursor);
     ~Cursor();
 
     Gfx::IntPoint hotspot() const { return m_hotspot; }
