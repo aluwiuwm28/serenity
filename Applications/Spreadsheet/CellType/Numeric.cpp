@@ -27,6 +27,7 @@
 #include "Numeric.h"
 #include "../Cell.h"
 #include "../Spreadsheet.h"
+#include "Format.h"
 
 namespace Spreadsheet {
 
@@ -46,7 +47,7 @@ String NumericCell::display(Cell& cell, const CellTypeMetadata& metadata) const
     if (metadata.format.is_null())
         string = value.to_string_without_side_effects();
     else
-        string = String::format(metadata.format.characters(), value.to_double(cell.sheet->interpreter())); // FIXME: Somehow make this format less dependent on 'double'.
+        string = format_double(metadata.format.characters(), value.to_double(cell.sheet->interpreter()));
 
     if (metadata.length >= 0)
         return string.substring(0, metadata.length);
