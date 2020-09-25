@@ -27,6 +27,7 @@
 #pragma once
 
 #include "../Forward.h"
+#include "../ConditionalFormatting.h"
 #include <AK/Forward.h>
 #include <AK/String.h>
 #include <LibGfx/Color.h>
@@ -39,8 +40,7 @@ struct CellTypeMetadata {
     int length { -1 };
     String format;
     Gfx::TextAlignment alignment { Gfx::TextAlignment::CenterRight };
-    Optional<Gfx::Color> static_foreground_color;
-    Optional<Gfx::Color> static_background_color;
+    Format static_format;
 };
 
 class CellType {
