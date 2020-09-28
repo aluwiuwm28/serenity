@@ -37,7 +37,8 @@ enum class SyntaxLanguage {
     PlainText,
     Cpp,
     JavaScript,
-    INI
+    INI,
+    Shell,
 };
 
 struct TextStyle {
