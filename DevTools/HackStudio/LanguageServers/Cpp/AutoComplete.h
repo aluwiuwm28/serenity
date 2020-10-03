@@ -28,23 +28,25 @@
 
 #include <AK/String.h>
 #include <AK/Vector.h>
+#include <DevTools/HackStudio/AutoCompleteResponse.h>
 #include <LibCpp/Lexer.h>
 #include <LibGUI/TextPosition.h>
 
 namespace LanguageServers::Cpp {
 
 using namespace ::Cpp;
+using ::HackStudio::AutoCompleteResponse;
 
 class AutoComplete {
 public:
     AutoComplete() = delete;
 
-    static Vector<String> get_suggestions(const String& code, GUI::TextPosition autocomplete_position);
+    static Vector<AutoCompleteResponse> get_suggestions(const String& code, GUI::TextPosition autocomplete_position);
 
 private:
     static Optional<size_t> token_in_position(const Vector<Cpp::Token>&, GUI::TextPosition);
     static String text_of_token(const Vector<String> lines, const Cpp::Token&);
-    static Vector<String> identifier_prefixes(const Vector<String> lines, const Vector<Cpp::Token>&, size_t target_token_index);
+    static Vector<AutoCompleteResponse> identifier_prefixes(const Vector<String> lines, const Vector<Cpp::Token>&, size_t target_token_index);
 };
 
 }
