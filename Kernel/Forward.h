@@ -30,6 +30,7 @@ namespace Kernel {
 
 class BlockDevice;
 class CharacterDevice;
+class CoreDump;
 class Custody;
 class Device;
 class DiskCache;
