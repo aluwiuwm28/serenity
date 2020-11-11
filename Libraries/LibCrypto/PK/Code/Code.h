@@ -27,14 +27,10 @@
 #pragma once
 
 #include <LibCrypto/Hash/HashFunction.h>
+#include <LibCrypto/Verification.h>
 
 namespace Crypto {
 namespace PK {
-
-enum class VerificationConsistency {
-    Consistent,
-    Inconsistent
-};
 
 template<typename HashFunction>
 class Code {
