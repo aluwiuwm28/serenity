@@ -32,6 +32,8 @@ namespace Web::HTML {
 
 class HTMLFontElement final : public HTMLElement {
 public:
+    using WrapperType = Bindings::HTMLFontElementWrapper;
+
     HTMLFontElement(DOM::Document&, const QualifiedName& qualified_name);
     virtual ~HTMLFontElement() override;
 
