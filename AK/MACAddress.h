@@ -71,7 +71,7 @@ public:
     }
 
 private:
-    u8 m_data[6];
+    u8 m_data[6] {};
 };
 
 static_assert(sizeof(MACAddress) == 6);
