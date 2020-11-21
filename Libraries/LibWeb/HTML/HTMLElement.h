@@ -46,6 +46,8 @@ public:
     String inner_text();
     void set_inner_text(StringView);
 
+    bool cannot_navigate() const;
+
 private:
     virtual bool is_html_element() const final { return true; }
 
