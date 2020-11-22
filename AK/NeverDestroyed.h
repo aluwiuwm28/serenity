@@ -38,7 +38,7 @@ class NeverDestroyed {
 
 public:
     template<typename... Args>
-    NeverDestroyed(Args... args)
+    NeverDestroyed(Args&&... args)
     {
         new (storage) T(forward<Args>(args)...);
     }
