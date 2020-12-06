@@ -25,6 +25,7 @@
  */
 
 #include <LibWeb/DOM/Position.h>
+#include <LibWeb/DOM/Range.h>
 #include <LibWeb/Layout/LayoutPosition.h>
 #include <LibWeb/Layout/Node.h>
 
@@ -53,12 +54,14 @@ LayoutRange LayoutRange::normalized() const
     return { m_end, m_start };
 }
 
-DOM::Range LayoutRange::to_dom_range() const
+NonnullRefPtr<DOM::Range> LayoutRange::to_dom_range() const
 {
-    if (!is_valid())
-        return {};
+    ASSERT(is_valid());
 
-    return { m_start.to_dom_position(), m_end.to_dom_position() };
+    auto start = m_start.to_dom_position();
+    auto end = m_end.to_dom_position();
+
+    return DOM::Range::create(*start.node(), start.offset(), *end.node(), end.offset());
 }
 
 }
