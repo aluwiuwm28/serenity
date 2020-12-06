@@ -27,13 +27,14 @@
 #include <LibWeb/DOM/Document.h>
 #include <LibWeb/DOM/Node.h>
 #include <LibWeb/DOM/Range.h>
+#include <LibWeb/DOM/Window.h>
 
 namespace Web::DOM {
 
-Range::Range(Document& document)
-    : m_start_container(document)
+Range::Range(Window& window)
+    : m_start_container(window.document())
     , m_start_offset(0)
-    , m_end_container(document)
+    , m_end_container(window.document())
     , m_end_offset(0)
 {
 }
