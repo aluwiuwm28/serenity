@@ -51,6 +51,7 @@ public:
     NonnullRefPtr<StyleProperties> resolve_style(const DOM::Element&, const StyleProperties* parent_style) const;
 
     Vector<MatchingRule> collect_matching_rules(const DOM::Element&) const;
+    void sort_matching_rules(Vector<MatchingRule>&) const;
 
     static bool is_inherited_property(CSS::PropertyID);
 
