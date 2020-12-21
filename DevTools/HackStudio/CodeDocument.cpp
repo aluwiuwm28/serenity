@@ -48,6 +48,8 @@ CodeDocument::CodeDocument(const String& file_path, Client* client)
         m_language = Language::Cpp;
     else if (lexical_path.has_extension(".js"))
         m_language = Language::JavaScript;
+    else if (lexical_path.has_extension(".gml"))
+        m_language = Language::GML;
     else if (lexical_path.has_extension(".ini"))
         m_language = Language::Ini;
     else if (lexical_path.has_extension(".sh"))
