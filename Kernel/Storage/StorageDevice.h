@@ -29,11 +29,13 @@
 #include <Kernel/Devices/BlockDevice.h>
 #include <Kernel/Interrupts/IRQHandler.h>
 #include <Kernel/Lock.h>
+#include <Kernel/Storage/Partition/DiskPartition.h>
 #include <Kernel/Storage/StorageController.h>
 
 namespace Kernel {
 
 class StorageDevice : public BlockDevice {
+    friend class StorageManagement;
     AK_MAKE_ETERNAL
 public:
     enum class Type : u8 {
@@ -63,6 +65,7 @@ protected:
 
 private:
     NonnullRefPtr<StorageController> m_storage_controller;
+    NonnullRefPtrVector<DiskPartition> m_partitions;
     size_t m_max_addressable_block;
 };
 
