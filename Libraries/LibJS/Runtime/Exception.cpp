@@ -25,6 +25,7 @@
  */
 
 #include <AK/String.h>
+#include <LibJS/AST.h>
 #include <LibJS/Runtime/Exception.h>
 #include <LibJS/Runtime/VM.h>
 
@@ -39,6 +40,13 @@ Exception::Exception(Value value)
         if (function_name.is_empty())
             function_name = "<anonymous>";
         m_trace.append(function_name);
+    }
+
+    auto& node_stack = vm().node_stack();
+    for (ssize_t i = node_stack.size() - 1; i >= 0; --i) {
+        auto* node = node_stack[i];
+        ASSERT(node);
+        m_source_ranges.append(node->source_range());
     }
 }
 
