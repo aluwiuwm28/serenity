@@ -64,6 +64,7 @@ class ModelIndex;
 class MouseEvent;
 class MultiPaintEvent;
 class MultiView;
+class OpacitySlider;
 class PaintEvent;
 class Painter;
 class ResizeCorner;
