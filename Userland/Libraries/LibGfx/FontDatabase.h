@@ -30,6 +30,7 @@
 #include <AK/HashMap.h>
 #include <AK/String.h>
 #include <LibGfx/Forward.h>
+#include <LibGfx/Typeface.h>
 
 namespace Gfx {
 
@@ -47,6 +48,8 @@ public:
     RefPtr<Gfx::Font> get_by_name(const StringView&);
     void for_each_font(Function<void(const Gfx::Font&)>);
     void for_each_fixed_width_font(Function<void(const Gfx::Font&)>);
+
+    RefPtr<Typeface> get_or_create_typeface(const String& family, const String& variant);
 
 private:
     FontDatabase();
