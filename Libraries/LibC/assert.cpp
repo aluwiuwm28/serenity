@@ -47,8 +47,8 @@ void __assertion_failed(const char* msg)
         { msg, strlen(msg) },
     };
     syscall(SC_set_coredump_metadata, &params);
-
-    abort();
+    syscall(SC_abort);
+    for (;;) { }
 }
 #endif
 }
