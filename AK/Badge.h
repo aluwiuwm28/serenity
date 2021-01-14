@@ -30,6 +30,10 @@ namespace AK {
 
 template<typename T>
 class Badge {
+public:
+    using Type = T;
+
+private:
     friend T;
     constexpr Badge() = default;
 
