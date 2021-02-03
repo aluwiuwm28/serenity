@@ -38,8 +38,9 @@ class EventListener
 public:
     using WrapperType = Bindings::EventListenerWrapper;
 
-    explicit EventListener(JS::Handle<JS::Function> function)
+    explicit EventListener(JS::Handle<JS::Function> function, bool is_attribute = false)
         : m_function(move(function))
+        , m_attribute(is_attribute)
     {
     }
 
@@ -60,6 +61,8 @@ public:
     bool removed() const { return m_removed; }
     void set_removed(bool removed) { m_removed = removed; }
 
+    bool is_attribute() const { return m_attribute; }
+
 private:
     FlyString m_type;
     JS::Handle<JS::Function> m_function;
@@ -67,6 +70,7 @@ private:
     bool m_passive { false };
     bool m_once { false };
     bool m_removed { false };
+    bool m_attribute { false };
 };
 
 }
