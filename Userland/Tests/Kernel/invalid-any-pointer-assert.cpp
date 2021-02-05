@@ -25,9 +25,9 @@
  */
 
 #include <AK/Format.h>
-#include <Kernel/API/Syscall.h>
 #include <errno.h>
 #include <stdio.h>
+#include <syscall.h>
 
 int main()
 {
