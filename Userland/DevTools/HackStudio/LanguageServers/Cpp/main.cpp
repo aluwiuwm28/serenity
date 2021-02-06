@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, Itamar S. <itamar8910@gmail.com>
+ * Copyright (c) 2021, Itamar S. <itamar8910@gmail.com>
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -36,20 +36,21 @@
 int main(int, char**)
 {
     Core::EventLoop event_loop;
-    if (pledge("stdio unix recvfd", nullptr) < 0) {
+    if (pledge("stdio unix recvfd rpath ", nullptr) < 0) {
         perror("pledge");
         return 1;
     }
 
     auto socket = Core::LocalSocket::take_over_accepted_socket_from_system_server();
     IPC::new_client_connection<LanguageServers::Cpp::ClientConnection>(socket.release_nonnull(), 1);
-    if (pledge("stdio recvfd", nullptr) < 0) {
+    if (pledge("stdio recvfd rpath", nullptr) < 0) {
         perror("pledge");
         return 1;
     }
-    if (unveil(nullptr, nullptr) < 0) {
+
+    if (unveil("/usr/include", "r") < 0)
         perror("unveil");
-        return 1;
-    }
+
+    // unveil will be sealed later, when we know the project's root path.
     return event_loop.exec();
 }
