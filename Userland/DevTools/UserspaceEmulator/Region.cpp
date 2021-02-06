@@ -31,8 +31,7 @@ namespace UserspaceEmulator {
 
 Region::Region(u32 base, u32 size)
     : m_emulator(Emulator::the())
-    , m_base(base)
-    , m_size(size)
+    , m_range(Range { VirtualAddress { base }, size })
 {
 }
 
