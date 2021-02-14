@@ -26,8 +26,9 @@
 
 #pragma once
 
-#include "DNSPacket.h"
 #include "DNSName.h"
+#include "DNSPacket.h"
+#include "DNSServer.h"
 #include <LibCore/Object.h>
 
 namespace LookupServer {
@@ -49,8 +50,8 @@ private:
 
     Vector<DNSAnswer> lookup(const DNSName& hostname, const String& nameserver, bool& did_get_response, unsigned short record_type, ShouldRandomizeCase = ShouldRandomizeCase::Yes);
 
-
     RefPtr<Core::LocalServer> m_local_server;
+    RefPtr<DNSServer> m_dns_server;
     Vector<String> m_nameservers;
     HashMap<DNSName, Vector<DNSAnswer>, DNSName::Traits> m_etc_hosts;
     HashMap<DNSName, Vector<DNSAnswer>, DNSName::Traits> m_lookup_cache;
