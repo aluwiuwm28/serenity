@@ -27,7 +27,7 @@
 #pragma once
 
 #include <AK/Function.h>
-#include <LibWeb/CSS/StyleSheet.h>
+#include <LibWeb/CSS/CSSStyleSheet.h>
 #include <LibWeb/Loader/Resource.h>
 
 namespace Web {
@@ -41,7 +41,7 @@ public:
 
     void load_next_import_if_needed();
 
-    RefPtr<CSS::StyleSheet> style_sheet() const { return m_style_sheet; };
+    RefPtr<CSS::CSSStyleSheet> style_sheet() const { return m_style_sheet; };
 
     Function<void()> on_load;
     Function<void()> on_fail;
@@ -51,7 +51,7 @@ private:
     virtual void resource_did_load() override;
     virtual void resource_did_fail() override;
 
-    RefPtr<CSS::StyleSheet> m_style_sheet;
+    RefPtr<CSS::CSSStyleSheet> m_style_sheet;
     const DOM::Document* m_document;
 };
 
