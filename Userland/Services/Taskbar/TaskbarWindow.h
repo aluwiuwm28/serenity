@@ -39,7 +39,7 @@ public:
     static int taskbar_height() { return 28; }
 
 private:
-    TaskbarWindow();
+    explicit TaskbarWindow(NonnullRefPtr<GUI::Menu> start_menu);
     void create_quick_launch_bar();
     void on_screen_rect_change(const Gfx::IntRect&);
     NonnullRefPtr<GUI::Button> create_button(const WindowIdentifier&);
@@ -50,6 +50,7 @@ private:
 
     virtual void wm_event(GUI::WMEvent&) override;
 
+    NonnullRefPtr<GUI::Menu> m_start_menu;
     RefPtr<GUI::Widget> m_task_button_container;
     RefPtr<Gfx::Bitmap> m_default_icon;
 };
