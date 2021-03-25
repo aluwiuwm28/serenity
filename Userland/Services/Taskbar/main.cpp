@@ -51,8 +51,8 @@ int main(int argc, char** argv)
         return 1;
     }
 
-    TaskbarWindow window;
-    window.show();
+    auto window = TaskbarWindow::construct();
+    window->show();
 
     return app->exec();
 }
