@@ -31,23 +31,10 @@
 #include <AK/String.h>
 #include <AK/Traits.h>
 #include <LibCore/DateTime.h>
+#include <LibWeb/Cookie/Cookie.h>
 #include <LibWeb/Forward.h>
 
 namespace Browser {
-
-struct Cookie {
-    String name;
-    String value;
-    Core::DateTime creation_time {};
-    Core::DateTime last_access_time {};
-    Core::DateTime expiry_time {};
-    String domain {};
-    String path {};
-    bool secure { false };
-    bool http_only { false };
-    bool host_only { false };
-    bool persistent { false };
-};
 
 struct CookieStorageKey {
     bool operator==(const CookieStorageKey&) const = default;
@@ -71,7 +58,7 @@ private:
     void store_cookie(Web::Cookie::ParsedCookie& parsed_cookie, const URL& url, String canonicalized_domain);
     void purge_expired_cookies();
 
-    HashMap<CookieStorageKey, Cookie> m_cookies;
+    HashMap<CookieStorageKey, Web::Cookie::Cookie> m_cookies;
 };
 
 }
