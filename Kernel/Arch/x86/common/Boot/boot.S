@@ -1,4 +1,3 @@
-#define _BOOTLOADER
 #include <AK/Platform.h>
 #include <Kernel/Sections.h>
 
