@@ -20,6 +20,7 @@
 #include <RequestServer/HttpProtocol.h>
 #include <RequestServer/HttpsProtocol.h>
 
+// FIXME: Share b/w RequestServer and WebSocket
 ErrorOr<String> find_certificates(StringView serenity_resource_root)
 {
     auto cert_path = TRY(String::formatted("{}/res/ladybird/cacert.pem", serenity_resource_root));
