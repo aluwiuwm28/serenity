@@ -12,6 +12,11 @@
 
 @interface Tab : NSWindow
 
+- (void)tabWillClose;
+
+- (void)openConsole:(id)sender;
+- (void)onConsoleClosed;
+
 @property (nonatomic, strong) LadybirdWebView* web_view;
 
 @end
